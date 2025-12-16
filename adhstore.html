@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADH STORE | Boost Your Hype</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'adh-black': '#050505',
+                        'adh-dark': '#121212',
+                        'adh-green': '#39FF14', // Neon Green
+                        'adh-green-dim': 'rgba(57, 255, 20, 0.1)',
+                    },
+                    fontFamily: {
+                        'display': ['Oswald', 'sans-serif'],
+                        'body': ['Rajdhani', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1a1a1a 1px, transparent 1px), linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Vibes */
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #39ff14;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(32px, 9999px, 18px, 0); }
+            5% { clip: rect(65px, 9999px, 88px, 0); }
+            10% { clip: rect(12px, 9999px, 4px, 0); }
+            15% { clip: rect(98px, 9999px, 12px, 0); }
+            20% { clip: rect(54px, 9999px, 44px, 0); }
+            100% { clip: rect(11px, 9999px, 86px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(12px, 9999px, 89px, 0); }
+            5% { clip: rect(54px, 9999px, 23px, 0); }
+            10% { clip: rect(76px, 9999px, 2px, 0); }
+            15% { clip: rect(43px, 9999px, 76px, 0); }
+            20% { clip: rect(3px, 9999px, 54px, 0); }
+            100% { clip: rect(9px, 9999px, 4px, 0); }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #39FF14;
+            background: rgba(57, 255, 20, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 30px rgba(57, 255, 20, 0.1);
+        }
+
+        /* Neon Text Glow */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        /* Custom Scrollbar for Categories */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Nav Link Hover */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #39FF14;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass-card !border-t-0 !border-x-0 !bg-adh-black/80">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <i data-lucide="zap" class="text-adh-green w-6 h-6 animate-pulse"></i>
+                <h1 class="font-display text-2xl font-bold tracking-wider text-white">ADH <span class="text-adh-green">STORE</span></h1>
+            </div>
+
+            <!-- Desktop Nav (Hidden on Mobile) -->
+            <nav class="hidden md:flex gap-6 text-sm font-bold tracking-widest text-gray-300">
+                <a href="#telegram" class="nav-link hover:text-adh-green transition-colors">TELEGRAM</a>
+                <a href="#instagram" class="nav-link hover:text-adh-green transition-colors">INSTAGRAM</a>
+                <a href="#soft" class="nav-link hover:text-adh-green transition-colors">SOFT</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white hover:text-adh-green" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8">
+        <button class="absolute top-6 right-6 text-adh-green" onclick="toggleMobileMenu()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#products" onclick="setCategory('all'); toggleMobileMenu()" class="text-2xl font-display font-bold hover:text-adh-green neon-text">ALL PRODUCTS</a>
+        <a href="#products" onclick="setCategory('Telegram'); toggleMobileMenu()" class="text-2xl font-display font-bold hover:text-adh-green">TELEGRAM</a>
+        <a href="#products" onclick="setCategory('Instagram'); toggleMobileMenu()" class="text-2xl font-display font-bold hover:text-adh-green">INSTAGRAM</a>
+        <a href="#products" onclick="setCategory('Soft'); toggleMobileMenu()" class="text-2xl font-display font-bold hover:text-adh-green">SOFT</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="mt-24 px-4 py-12 text-center max-w-4xl mx-auto">
+        <div class="relative inline-block mb-4">
+            <h2 class="text-5xl md:text-7xl font-display font-black tracking-tighter text-white glitch" data-text="BOOST YOUR HYPE">
+                BOOST YOUR HYPE
+            </h2>
+        </div>
+        <p class="text-gray-400 text-lg md:text-xl font-body tracking-wide mt-4 max-w-lg mx-auto">
+            Premium social media growth & software tools. 
+            <span class="text-adh-green">Instant delivery. Undetected methods.</span>
+        </p>
+        
+        <!-- Stats Row -->
+        <div class="flex justify-center gap-8 mt-8 border-t border-b border-gray-800 py-4">
+            <div>
+                <span class="block text-2xl font-display font-bold text-white">24/7</span>
+                <span class="text-xs text-adh-green uppercase tracking-widest">Support</span>
+            </div>
+            <div>
+                <span class="block text-2xl font-display font-bold text-white">5k+</span>
+                <span class="text-xs text-adh-green uppercase tracking-widest">Orders</span>
+            </div>
+            <div>
+                <span class="block text-2xl font-display font-bold text-white">100%</span>
+                <span class="text-xs text-adh-green uppercase tracking-widest">Safe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="px-4 pb-20 max-w-4xl mx-auto w-full">
+        
+        <!-- Category Filter -->
+        <div class="flex gap-3 overflow-x-auto hide-scroll pb-6 sticky top-20 z-30 bg-adh-black/90 backdrop-blur-sm py-4 -mx-4 px-4 md:mx-0 md:px-0">
+            <button onclick="setCategory('all')" class="category-btn active px-6 py-2 rounded-full border border-adh-green bg-adh-green text-black font-bold font-display uppercase text-sm whitespace-nowrap transition-all shadow-[0_0_15px_rgba(57,255,20,0.4)]">
+                All Items
+            </button>
+            <button onclick="setCategory('Telegram')" class="category-btn px-6 py-2 rounded-full border border-gray-700 hover:border-adh-green hover:text-adh-green text-gray-300 font-bold font-display uppercase text-sm whitespace-nowrap transition-all">
+                Telegram
+            </button>
+            <button onclick="setCategory('Instagram')" class="category-btn px-6 py-2 rounded-full border border-gray-700 hover:border-adh-green hover:text-adh-green text-gray-300 font-bold font-display uppercase text-sm whitespace-nowrap transition-all">
+                Instagram
+            </button>
+            <button onclick="setCategory('TikTok')" class="category-btn px-6 py-2 rounded-full border border-gray-700 hover:border-adh-green hover:text-adh-green text-gray-300 font-bold font-display uppercase text-sm whitespace-nowrap transition-all">
+                TikTok
+            </button>
+            <button onclick="setCategory('Soft')" class="category-btn px-6 py-2 rounded-full border border-gray-700 hover:border-adh-green hover:text-adh-green text-gray-300 font-bold font-display uppercase text-sm whitespace-nowrap transition-all">
+                Soft / Unban
+            </button>
+        </div>
+
+        <!-- Grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Products injected via JS -->
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-gray-900 bg-adh-black py-8 text-center">
+        <div class="flex justify-center items-center gap-2 mb-4">
+            <i data-lucide="shield-check" class="text-adh-green w-5 h-5"></i>
+            <span class="font-display font-bold text-lg tracking-widest text-white">ADH BANK GUARANTEE</span>
+        </div>
+        <p class="text-gray-600 text-xs">
+            &copy; 2025 ADH STORE. All rights reserved.<br>
+            Terms of Service | Refund Policy
+        </p>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Data
+        const products = [
+            {
+                id: 1,
+                category: 'Telegram',
+                title: '1,000 Telegram Subscribers',
+                price: 5,
+                desc: 'High quality global users. Non-drop guarantee for 30 days. Instant start.',
+                icon: 'users'
+            },
+            {
+                id: 2,
+                category: 'Telegram',
+                title: 'Telegram Premium (3 Months)',
+                price: 15,
+                desc: 'Gift link delivery. No login required. Activate instantly.',
+                icon: 'star'
+            },
+            {
+                id: 3,
+                category: 'Instagram',
+                title: '5,000 Instagram Likes',
+                price: 2,
+                desc: 'Split across up to 5 posts. Real looking profiles. Fast delivery.',
+                icon: 'heart'
+            },
+            {
+                id: 4,
+                category: 'Instagram',
+                title: 'Instagram Blue Tick Method',
+                price: 45,
+                desc: 'E-book guide + Support. 2025 Updated Method.',
+                icon: 'check-circle'
+            },
+            {
+                id: 5,
+                category: 'Soft',
+                title: 'Unban Service (IG/TikTok)',
+                price: 500,
+                desc: 'Professional recovery for permanent bans. 90% Success rate.',
+                icon: 'lock-open'
+            },
+            {
+                id: 6,
+                category: 'TikTok',
+                title: 'TikTok Views (100k)',
+                price: 10,
+                desc: 'Boost your FYP chances. Instant delivery.',
+                icon: 'video'
+            },
+            {
+                id: 7,
+                category: 'Soft',
+                title: 'Mass DM Sender Bot',
+                price: 120,
+                desc: 'License key for 1 month. Includes proxy support.',
+                icon: 'bot'
+            }
+        ];
+
+        // Telegram Username configuration
+        const TG_USERNAME = "ADH_ADMIN_DEMO"; // Replace with your actual username
+
+        // Render Logic
+        const grid = document.getElementById('product-grid');
+        const buttons = document.querySelectorAll('.category-btn');
+
+        function renderProducts(category) {
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-5 rounded-xl flex flex-col justify-between h-full animate-fade-in';
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-white/5 rounded-lg text-adh-green">
+                                <i data-lucide="${product.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider border border-gray-800 px-2 py-1 rounded">${product.category}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-1">${product.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4 font-body">${product.desc}</p>
+                    </div>
+                    
+                    <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                        <span class="font-display font-bold text-2xl text-adh-green text-shadow-neon">$${product.price}</span>
+                        <button onclick="buyNow('${product.title}', ${product.price})" 
+                            class="flex-1 bg-white text-black hover:bg-adh-green font-bold font-display uppercase py-3 px-4 rounded transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                            <span>Buy Now</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function setCategory(cat) {
+            // Update buttons
+            buttons.forEach(btn => {
+                // Reset styles
+                btn.className = 'category-btn px-6 py-2 rounded-full border border-gray-700 hover:border-adh-green hover:text-adh-green text-gray-300 font-bold font-display uppercase text-sm whitespace-nowrap transition-all';
+                
+                // Set active style if matches
+                if ((cat === 'all' && btn.textContent.trim() === 'All Items') || 
+                    btn.textContent.trim() === cat || 
+                    (cat === 'Soft' && btn.textContent.includes('Soft'))) {
+                    
+                    btn.className = 'category-btn active px-6 py-2 rounded-full border border-adh-green bg-adh-green text-black font-bold font-display uppercase text-sm whitespace-nowrap transition-all shadow-[0_0_15px_rgba(57,255,20,0.4)]';
+                }
+            });
+
+            renderProducts(cat);
+        }
+
+        function buyNow(item, price) {
+            const text = `Yo ADH, I want to buy: ${item} ($${price}). How do I pay?`;
+            const encodedText = encodeURIComponent(text);
+            const url = `https://t.me/${TG_USERNAME}?text=${encodedText}`;
+            window.open(url, '_blank');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        // Initial Render
+        renderProducts('all');
+
+    </script>
+</body>
+</html>
